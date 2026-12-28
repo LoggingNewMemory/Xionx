@@ -1,9 +1,9 @@
 LATESTARTSERVICE=true
 
 ui_print "------------------------------------"
-ui_print "                Xionx                "
+ui_print "                Xionx               "
 ui_print "------------------------------------"
-ui_print "         By: Kanagawa Yamada        "
+ui_print "        By: Kana Wesley Yamada      "
 ui_print "------------------------------------"
 ui_print " "
 
@@ -12,7 +12,6 @@ ui_print "            MODULE INFO             "
 ui_print "------------------------------------"
 ui_print "Name : Xionx"
 ui_print "Version : 4.0"
-ui_print "Support Root : Magisk / KernelSU / APatch"
 ui_print " "
 
 ui_print "          Installing Xionx         "
