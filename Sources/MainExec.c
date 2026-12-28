@@ -1,11 +1,9 @@
 #include <dirent.h>
 #include <errno.h>
 #include <fcntl.h>
-#include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <sys/stat.h>
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <unistd.h>
@@ -58,14 +56,6 @@ static void run_settings(const char *key, const char *value)
 {
     char *argv[] = {
         "settings", "put", "global", (char *)key, (char *)value, NULL,
-    };
-    run_command(argv);
-}
-
-static void run_setprop(const char *key, const char *value)
-{
-    char *argv[] = {
-        "setprop", (char *)key, (char *)value, NULL,
     };
     run_command(argv);
 }
@@ -183,46 +173,6 @@ static void scan_audio_processes(void)
     closedir(proc_dir);
 }
 
-static int file_exists(const char *path)
-{
-    struct stat st;
-    return stat(path, &st) == 0;
-}
-
-static int is_enhanced_build(void)
-{
-    char exe_path[PATH_MAX];
-    ssize_t length = readlink("/proc/self/exe", exe_path, sizeof(exe_path) - 1);
-    if (length <= 0 || (size_t)length >= sizeof(exe_path)) {
-        return file_exists("/data/adb/modules/Xionx/enhanced.flag");
-    }
-    exe_path[length] = '\0';
-
-    char *slash = strrchr(exe_path, '/');
-    if (slash != NULL) {
-        *slash = '\0';
-    }
-    slash = strrchr(exe_path, '/');
-    if (slash != NULL) {
-        *slash = '\0';
-    } else {
-        return 0;
-    }
-
-    char marker_path[PATH_MAX];
-    int written = snprintf(marker_path, sizeof(marker_path), "%s/enhanced.flag", exe_path);
-    if (written < 0 || (size_t)written >= sizeof(marker_path)) {
-        return 0;
-    }
-    return file_exists(marker_path);
-}
-
-static void apply_enhanced_settings(void)
-{
-    run_setprop("debug.audio.hal", "0");
-    run_setprop("debug.audio.policy", "0");
-}
-
 int main(void)
 {
     run_settings("audio_safe_volume_state", "0");
@@ -230,10 +180,6 @@ int main(void)
     run_settings("bluetooth_a2dp_src_codec_priority", "1000000");
 
     scan_audio_processes();
-
-    if (is_enhanced_build()) {
-        apply_enhanced_settings();
-    }
 
     return 0;
 }

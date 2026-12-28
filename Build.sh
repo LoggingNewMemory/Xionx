@@ -121,63 +121,6 @@ build_modules() {
         mv "../$BUILD_DIR/system.prop.original" "system.prop"
     fi
 
-    # --- 3. BUILD ENHANCED ZIP ---
-    if [ -f "module.prop" ]; then
-        cp "module.prop" "module.prop.tmp"
-        sed "s/^name=.*$/name=${ORIGINAL_NAME} [Enhanced]/" "module.prop.tmp" > "module.prop"
-        rm "module.prop.tmp"
-    fi
-    if [ -f "system.prop" ]; then
-        cp "system.prop" "../$BUILD_DIR/system.prop.original"
-        echo "" >> "system.prop"
-        cat "../Enhanced.prop" >> "system.prop"
-    fi
-    if [ -d "../Enhanced_Files" ]; then
-        cp -a "../Enhanced_Files/"* . 2>/dev/null || true
-    fi
-    touch enhanced.flag
-    ZIP_NAME_ENHANCED="${MODULE_ID}-${VERSION}-Enhanced.zip"
-    ZIP_PATH_ENHANCED="../$BUILD_DIR/$ZIP_NAME_ENHANCED"
-    zip -q -r "$ZIP_PATH_ENHANCED" ./*
-    echo "Created: $ZIP_NAME_ENHANCED"
-
-    # --- 4. BUILD ENHANCED-HI-RES ZIP ---
-    if [ -f "module.prop" ]; then
-        cp "module.prop" "module.prop.tmp"
-        sed "s/^name=.*$/name=${ORIGINAL_NAME} [Enhanced-Hi-Res]/" "module.prop.tmp" > "module.prop"
-        rm "module.prop.tmp"
-    fi
-    if [ -f "system.prop" ]; then
-        echo "" >> "system.prop"
-        cat "../Hi-Res.prop" >> "system.prop"
-    fi
-    ZIP_NAME_EHR="${MODULE_ID}-${VERSION}-Enhanced-Hi-Res.zip"
-    ZIP_PATH_EHR="../$BUILD_DIR/$ZIP_NAME_EHR"
-    zip -q -r "$ZIP_PATH_EHR" ./*
-    echo "Created: $ZIP_NAME_EHR"
-
-    # Restore system.prop for next build
-    if [ -f "../$BUILD_DIR/system.prop.original" ]; then
-        cp "../$BUILD_DIR/system.prop.original" "system.prop"
-        echo "" >> "system.prop"
-        cat "../Enhanced.prop" >> "system.prop"
-    fi
-
-    # --- 5. BUILD ENHANCED-MAX-HI-RES ZIP ---
-    if [ -f "module.prop" ]; then
-        cp "module.prop" "module.prop.tmp"
-        sed "s/^name=.*$/name=${ORIGINAL_NAME} [Enhanced-Max-Hi-Res]/" "module.prop.tmp" > "module.prop"
-        rm "module.prop.tmp"
-    fi
-    if [ -f "system.prop" ]; then
-        echo "" >> "system.prop"
-        cat "../Max-Hi-Res.prop" >> "system.prop"
-    fi
-    ZIP_NAME_EMHR="${MODULE_ID}-${VERSION}-Enhanced-Max-Hi-Res.zip"
-    ZIP_PATH_EMHR="../$BUILD_DIR/$ZIP_NAME_EMHR"
-    zip -q -r "$ZIP_PATH_EMHR" ./*
-    echo "Created: $ZIP_NAME_EMHR"
-
     # --- CLEANUP ---
     # Restore module.prop back to normal
     if [ -f "module.prop" ]; then
@@ -195,7 +138,6 @@ build_modules() {
     if [ -d "../Enhanced_Files" ]; then
         rm -f copy.sh audio.txt post-fs-data.sh direct_patch.sh
     fi
-    rm -f enhanced.flag
 
     cd ..
 
@@ -206,19 +148,10 @@ build_modules() {
         echo "1) Normal ($ZIP_NAME)"
         echo "2) Normal-Hi-Res ($ZIP_NAME_NHR)"
         echo "3) Normal-Max-Hi-Res ($ZIP_NAME_NMHR)"
-        echo "4) Enhanced ($ZIP_NAME_ENHANCED)"
-        echo "5) Enhanced-Hi-Res ($ZIP_NAME_EHR)"
-        echo "6) Enhanced-Max-Hi-Res ($ZIP_NAME_EMHR)"
-        read -p "Select (1-6): " FLASH_SELECTION
+        read -p "Select (1-3): " FLASH_SELECTION
         
         if [ -f "Modular/FlashToDevice.sh" ]; then
-            if [ "$FLASH_SELECTION" == "6" ]; then
-                bash Modular/FlashToDevice.sh "$BUILD_DIR/$ZIP_NAME_EMHR" "$BUILD_DIR"
-            elif [ "$FLASH_SELECTION" == "5" ]; then
-                bash Modular/FlashToDevice.sh "$BUILD_DIR/$ZIP_NAME_EHR" "$BUILD_DIR"
-            elif [ "$FLASH_SELECTION" == "4" ]; then
-                bash Modular/FlashToDevice.sh "$BUILD_DIR/$ZIP_NAME_ENHANCED" "$BUILD_DIR"
-            elif [ "$FLASH_SELECTION" == "3" ]; then
+            if [ "$FLASH_SELECTION" == "3" ]; then
                 bash Modular/FlashToDevice.sh "$BUILD_DIR/$ZIP_NAME_NMHR" "$BUILD_DIR"
             elif [ "$FLASH_SELECTION" == "2" ]; then
                 bash Modular/FlashToDevice.sh "$BUILD_DIR/$ZIP_NAME_NHR" "$BUILD_DIR"
@@ -238,19 +171,10 @@ build_modules() {
             echo "1) Normal ($ZIP_NAME)"
             echo "2) Normal-Hi-Res ($ZIP_NAME_NHR)"
             echo "3) Normal-Max-Hi-Res ($ZIP_NAME_NMHR)"
-            echo "4) Enhanced ($ZIP_NAME_ENHANCED)"
-            echo "5) Enhanced-Hi-Res ($ZIP_NAME_EHR)"
-            echo "6) Enhanced-Max-Hi-Res ($ZIP_NAME_EMHR)"
-            read -p "Select (1-6): " FLASH_SELECTION
+            read -p "Select (1-3): " FLASH_SELECTION
             
             if [ -f "Modular/FlashToDevice.sh" ]; then
-                if [ "$FLASH_SELECTION" == "6" ]; then
-                    bash Modular/FlashToDevice.sh "$BUILD_DIR/$ZIP_NAME_EMHR" "$BUILD_DIR"
-                elif [ "$FLASH_SELECTION" == "5" ]; then
-                    bash Modular/FlashToDevice.sh "$BUILD_DIR/$ZIP_NAME_EHR" "$BUILD_DIR"
-                elif [ "$FLASH_SELECTION" == "4" ]; then
-                    bash Modular/FlashToDevice.sh "$BUILD_DIR/$ZIP_NAME_ENHANCED" "$BUILD_DIR"
-                elif [ "$FLASH_SELECTION" == "3" ]; then
+                if [ "$FLASH_SELECTION" == "3" ]; then
                     bash Modular/FlashToDevice.sh "$BUILD_DIR/$ZIP_NAME_NMHR" "$BUILD_DIR"
                 elif [ "$FLASH_SELECTION" == "2" ]; then
                     bash Modular/FlashToDevice.sh "$BUILD_DIR/$ZIP_NAME_NHR" "$BUILD_DIR"
@@ -266,9 +190,6 @@ build_modules() {
             bash Modular/SendToTelegram.sh "$MODULE_ID" "$VERSION" "$BUILD_DIR/$ZIP_NAME"
             bash Modular/SendToTelegram.sh "$MODULE_ID" "$VERSION" "$BUILD_DIR/$ZIP_NAME_NHR"
             bash Modular/SendToTelegram.sh "$MODULE_ID" "$VERSION" "$BUILD_DIR/$ZIP_NAME_NMHR"
-            bash Modular/SendToTelegram.sh "$MODULE_ID" "$VERSION" "$BUILD_DIR/$ZIP_NAME_ENHANCED"
-            bash Modular/SendToTelegram.sh "$MODULE_ID" "$VERSION" "$BUILD_DIR/$ZIP_NAME_EHR"
-            bash Modular/SendToTelegram.sh "$MODULE_ID" "$VERSION" "$BUILD_DIR/$ZIP_NAME_EMHR"
         fi
     fi
 }

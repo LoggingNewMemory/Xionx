@@ -109,7 +109,6 @@ Bluetooth properties to enable higher bitrates, codec offload, and disable absol
     *   `persist.vendor.bt.a2dp_offload_cap` — declares eligible codecs for DSP offload (AAC, aptX, aptX HD, LDAC)
     *   `persist.bluetooth.aptx.hd` — enables aptX HD codec negotiation
     *   `persist.bluetooth.a2dp_aac.vbr_supported` — enables Variable Bit Rate (VBR) AAC when supported by the connected sink
-    *   `persist.bluetooth.leaudio.toggle_visible` *(Enhanced)* — exposes LE Audio toggle in Developer Options (Android 13+) without forcing unsupported devices
     *   `vendor.audio.feature.a2dp_offload.enable` — explicit vendor-stack A2DP offload flag
 *   **Source:** Android Bluetooth system properties framework; [LineageOS android_device_oneplus_sm8250-common vendor.prop](https://github.com/LineageOS/android_device_oneplus_sm8250-common/blob/lineage-21/vendor.prop)
 *   **Source:** [AOSP Bluetooth stack — A2DP offload caps](https://cs.android.com/android/platform/superproject/main/+/main:packages/modules/Bluetooth/)
@@ -131,7 +130,8 @@ The `MainExec.c` native binary applies real-time priority to audio processes. An
 
 ## 7. Intentionally Excluded Properties (Compatibility Notes)
 Based on repository history and device testing:
-*   `af.resampler.quality=4` — excluded from **Normal** builds due to dead audio on Xiaomi Nabu (kept only in **Enhanced**).
+*   **Enhanced builds** — dropped entirely due to widespread device incompatibility; only **Normal**, **Normal-Hi-Res**, and **Normal-Max-Hi-Res** are maintained.
+*   `af.resampler.quality=4` — excluded due to dead audio on Xiaomi Nabu.
 *   `ro.config.media_vol_steps` / `ro.config.vc_call_vol_steps` — excluded due to volume abnormality.
 *   `persist.bluetooth.disableabsvol=true` — explicitly removed in v4.0.
 *   `media.swcodec` in `MainExec` — excluded because it handles video software codecs as well; `SCHED_FIFO 99` boosting caused media flickering.
