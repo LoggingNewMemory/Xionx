@@ -6,13 +6,14 @@ Xionx applies Android AudioFlinger, AAudio, Spatial Audio, USB DAC, Qualcomm Aud
 
 ## Builds
 
-Running `Build.sh` produces three packages in `Build/`:
+All builds share the same base `Modules/system.prop` and `MainExec`. Differences:
 
-| Package | Module Name | Included Tweaks |
-| --- | --- | --- |
-| `Xionx-5.0.zip` | `Xionx` | Base `Modules/system.prop` + `MainExec` |
-| `Xionx-5.0-Hi-Res.zip` | `Xionx [Hi-Res]` | Base + `Hi-Res.prop` (24-bit DSP width enforce, 24/32-bit PCM capture, LDAC quality mode `3`) + `Hi-Res_Files/` XML/conf patching |
-| `Xionx-5.0-Max-Hi-Res.zip` | `Xionx [Max-Hi-Res]` | Base + `Max-Hi-Res.prop` (32-bit DSP width enforce, 24/32-bit PCM capture, LDAC quality mode `3`) + `Hi-Res_Files/` XML/conf patching |
+| Feature | Normal | Hi-Res | Max-Hi-Res |
+| --- | --- | --- | --- |
+| 24-bit & 32-bit PCM capture | No | Yes | Yes |
+| DSP bit-width enforce mode | Default | 24-bit | 32-bit |
+| LDAC default quality mode | `0` | `3` | `3` |
+| Audio config XML/conf patching (`Hi-Res_Files/`) | No | Yes | Yes |
 
 ---
 
