@@ -1,9 +1,5 @@
 <img width="1280" height="720" alt="Banner" src="https://github.com/user-attachments/assets/0cb458e1-74ff-4327-b5f7-20fafc10def2" />
 
-# Xionx
-
-Android audio enhancement module (version `5.0`) by **Kana Wesley Yamada** for **Magisk**, **KernelSU**, and **APatch**.
-
 Xionx applies Android AudioFlinger, AAudio, Spatial Audio, USB DAC, Qualcomm Audio HAL, and Bluetooth audio system properties alongside a native C service (`MainExec`) that boosts priority for active audio processes after boot.
 
 ---
