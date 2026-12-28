@@ -1,6 +1,6 @@
 # Audio Tweaks Sources & References
 
-This document indexes the origin of the audio properties and tweaks used in the Ado Audio Module. Because the majority of Android audio routing and decoding is handled by proprietary vendor hardware (like Qualcomm DSPs), many of these properties are primarily found inside **vendor-specific device trees** rather than the generic Android Open Source Project (AOSP) repository.
+This document indexes the origin of the audio properties and tweaks used in the Xionx Audio Module. Because the majority of Android audio routing and decoding is handled by proprietary vendor hardware (like Qualcomm DSPs), many of these properties are primarily found inside **vendor-specific device trees** rather than the generic Android Open Source Project (AOSP) repository.
 
 Below is a categorized list of sources and repositories where these properties originate and are actively used.
 

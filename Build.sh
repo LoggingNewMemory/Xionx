@@ -132,9 +132,9 @@ build_modules() {
         echo "" >> "system.prop"
         cat "../Enhanced.prop" >> "system.prop"
     fi
-    if [ -f "AdoKang/OdoruPonpokorin.sh" ]; then
-        cp "AdoKang/OdoruPonpokorin.sh" "../$BUILD_DIR/OdoruPonpokorin.sh.original"
-        cat << 'INNER_EOF' >> "AdoKang/OdoruPonpokorin.sh"
+    if [ -f "XionxKang/OdoruPonpokorin.sh" ]; then
+        cp "XionxKang/OdoruPonpokorin.sh" "../$BUILD_DIR/OdoruPonpokorin.sh.original"
+        cat << 'INNER_EOF' >> "XionxKang/OdoruPonpokorin.sh"
 
 # ENHANCED: Override media processing and aggressive debug disabling
 setprop debug.audio.hal 0
@@ -203,7 +203,7 @@ INNER_EOF
     fi
 
     if [ -f "../$BUILD_DIR/OdoruPonpokorin.sh.original" ]; then
-        mv "../$BUILD_DIR/OdoruPonpokorin.sh.original" "AdoKang/OdoruPonpokorin.sh"
+        mv "../$BUILD_DIR/OdoruPonpokorin.sh.original" "XionxKang/OdoruPonpokorin.sh"
     fi
 
     # Clean up Hi-Res file modifications from Modules dir
