@@ -87,8 +87,8 @@ build_modules() {
         echo "" >> "system.prop"
         cat "../Hi-Res.prop" >> "system.prop"
     fi
-    if [ -d "../Enhanced_Files" ]; then
-        cp -a "../Enhanced_Files/"* . 2>/dev/null || true
+    if [ -d "../Hi-Res_Files" ]; then
+        cp -a "../Hi-Res_Files/"* . 2>/dev/null || true
     fi
     ZIP_NAME_NHR="${MODULE_ID}-${VERSION}-Normal-Hi-Res.zip"
     ZIP_PATH_NHR="../$BUILD_DIR/$ZIP_NAME_NHR"
@@ -135,7 +135,7 @@ build_modules() {
     fi
 
     # Clean up Hi-Res file modifications from Modules dir
-    if [ -d "../Enhanced_Files" ]; then
+    if [ -d "../Hi-Res_Files" ]; then
         rm -f copy.sh audio.txt post-fs-data.sh direct_patch.sh
     fi
 
