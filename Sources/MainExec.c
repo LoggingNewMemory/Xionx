@@ -15,9 +15,11 @@ static const char *const TARGET_PATTERNS[] = {
     "hardware.audio",
     "hardware.bluetooth.audio",
     "audio.primary",
+    "audio@",
     "vendor.qti.hardware.pal",
     "mediaserver",
     "media.codec",
+    "media.swcodec",
     "media.extractor",
     "com.android.bluetooth",
     NULL,
@@ -193,7 +195,7 @@ static int is_enhanced_build(void)
     char exe_path[PATH_MAX];
     ssize_t length = readlink("/proc/self/exe", exe_path, sizeof(exe_path) - 1);
     if (length <= 0 || (size_t)length >= sizeof(exe_path)) {
-        return file_exists("/data/adb/modules/Xionx/copy.sh");
+        return file_exists("/data/adb/modules/Xionx/enhanced.flag");
     }
     exe_path[length] = '\0';
 
@@ -209,7 +211,7 @@ static int is_enhanced_build(void)
     }
 
     char marker_path[PATH_MAX];
-    int written = snprintf(marker_path, sizeof(marker_path), "%s/copy.sh", exe_path);
+    int written = snprintf(marker_path, sizeof(marker_path), "%s/enhanced.flag", exe_path);
     if (written < 0 || (size_t)written >= sizeof(marker_path)) {
         return 0;
     }

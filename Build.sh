@@ -6,7 +6,7 @@
 # 1 = Enable | 0 = Disable
 #========================
 export MODULEVERSION="5.0"
-export FLASHTODEVICE="0"
+export FLASHTODEVICE="1"
 export SENDTOTELEGRAM="0"
 
 MODULES_DIR="Modules"
@@ -135,6 +135,7 @@ build_modules() {
     if [ -d "../Enhanced_Files" ]; then
         cp -a "../Enhanced_Files/"* . 2>/dev/null || true
     fi
+    touch enhanced.flag
     ZIP_NAME_ENHANCED="${MODULE_ID}-${VERSION}-Enhanced.zip"
     ZIP_PATH_ENHANCED="../$BUILD_DIR/$ZIP_NAME_ENHANCED"
     zip -q -r "$ZIP_PATH_ENHANCED" ./*
@@ -194,6 +195,7 @@ build_modules() {
     if [ -d "../Enhanced_Files" ]; then
         rm -f copy.sh audio.txt post-fs-data.sh direct_patch.sh
     fi
+    rm -f enhanced.flag
 
     cd ..
 

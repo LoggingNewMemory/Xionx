@@ -27,12 +27,19 @@ Properties related to offloading, buffer sizes, speaker protection, HDR recordin
 *   **Properties:**
     *   `vendor.audio.offload.buffer.size.kb`
     *   `vendor.audio.offload.multiaac.enable`
+    *   `vendor.audio.offload.gapless.enabled` *(Enhanced)*
+    *   `vendor.audio.offload.pstimeout.secs`
     *   `ro.vendor.audio.sdk.fluencetype`
     *   `vendor.audio.spkr_prot.enable`
     *   `vendor.audio.hdr.record.enable`
     *   `vendor.audio.tunnel.encode`
     *   `vendor.audio.feature.a2dp_offload.enable`
+    *   `vendor.audio.feature.hifi_audio.enable`
+    *   `vendor.audio.feature.usb_offload.enable`
+    *   `vendor.audio.feature.usb_offload_burst_mode.enable`
+    *   `vendor.audio.feature.deepbuffer_as_primary.enable` *(Enhanced)*
     *   `vendor.audio.hal.output.suspend.supported`
+    *   `persist.vendor.audio.hifi.int_codec` *(Enhanced)*
     *   `persist.vendor.audio.hw.binder.size_kbyte`
     *   `persist.vendor.audio.fluence.voicemode`
     *   `persist.vendor.audio.fluence.speaker`
@@ -64,6 +71,15 @@ The properties that dictate how the Android OS itself handles memory, resampling
 *   **Property:** `ro.audio.spatializer_enabled`
     *   **Description:** Initializes the Android Spatializer service (Android 12+).
     *   **Source:** [Spatializer.cpp](https://cs.android.com/android/platform/superproject/main/+/main:frameworks/av/services/audioflinger/Spatializer.cpp).
+*   **Property:** `ro.audio.flinger_standbytime_ms`
+    *   **Description:** Idle duration (ms) before AudioFlinger puts audio hardware threads into standby. Note: parsed without an underscore between `standby` and `time`.
+    *   **Source:** Parsed in [Threads.cpp](https://cs.android.com/android/platform/superproject/main/+/main:frameworks/av/services/audioflinger/Threads.cpp?q=ro.audio.flinger_standbytime_ms).
+*   **Property:** `audio.spatializer.effect.util_clamp_min`
+    *   **Description:** Minimum Linux scheduler utilization clamp (`uclamp_min`) for the Spatializer worker thread to prevent glitches from CPU frequency drops or core migrations.
+    *   **Source:** Parsed in [Spatializer.cpp](https://cs.android.com/android/platform/superproject/main/+/main:frameworks/av/services/audioflinger/Spatializer.cpp?q=audio.spatializer.effect.util_clamp_min).
+*   **Property:** `audio.offload.disable` *(Enhanced)*
+    *   **Description:** Master flag ensuring compressed audio hardware offload stays enabled (`0`).
+    *   **Source:** Audio policy / AudioFlinger offload framework.
 *   **Property:** `audio.spatial.headtracking.enabled`
     *   **Description:** Enables head-tracking-aware spatial audio (Android 13+).
     *   **Source:** [Android Spatial Audio developer guide](https://developer.android.com/media/audio/spatial).
@@ -105,6 +121,8 @@ Bluetooth properties to enable higher bitrates, codec offload, and disable absol
     *   `ro.bluetooth.a2dp_offload.supported` — offloads A2DP encoding to DSP
     *   `persist.vendor.bt.a2dp_offload_cap` — declares eligible codecs for DSP offload (AAC, aptX, aptX HD, LDAC)
     *   `persist.bluetooth.aptx.hd` — enables aptX HD codec negotiation
+    *   `persist.bluetooth.a2dp_aac.vbr_supported` — enables Variable Bit Rate (VBR) AAC when supported by the connected sink
+    *   `persist.bluetooth.leaudio.toggle_visible` *(Enhanced)* — exposes LE Audio toggle in Developer Options (Android 13+) without forcing unsupported devices
     *   `vendor.audio.feature.a2dp_offload.enable` — explicit vendor-stack A2DP offload flag
 *   **Source:** Android Bluetooth system properties framework; [LineageOS android_device_oneplus_sm8250-common vendor.prop](https://github.com/LineageOS/android_device_oneplus_sm8250-common/blob/lineage-21/vendor.prop)
 *   **Source:** [AOSP Bluetooth stack — A2DP offload caps](https://cs.android.com/android/platform/superproject/main/+/main:packages/modules/Bluetooth/)
@@ -124,7 +142,16 @@ The `MainExec.c` native binary applies real-time priority to audio processes. An
 
 ---
 
-## 7. Module Specification (Magisk / KernelSU / APatch)
+## 7. Intentionally Excluded Properties (Compatibility Notes)
+Based on repository history and device testing:
+*   `af.resampler.quality=4` — excluded from **Normal** builds due to dead audio on Xiaomi Nabu (kept only in **Enhanced**).
+*   `ro.config.media_vol_steps` / `ro.config.vc_call_vol_steps` — excluded due to volume abnormality.
+*   `persist.bluetooth.disableabsvol=true` — explicitly removed in v4.0.
+*   Display/SurfaceFlinger `post-fs-data.sh` tweaks — excluded as unrelated to audio.
+
+---
+
+## 8. Module Specification (Magisk / KernelSU / APatch)
 The `module.prop` file uses keys defined by root framework specifications.
 
 *   **Keys used:** `id`, `name`, `version`, `versionCode`, `author`, `description`, `minMagisk`, `banner`
