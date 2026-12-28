@@ -19,7 +19,6 @@ static const char *const TARGET_PATTERNS[] = {
     "vendor.qti.hardware.pal",
     "mediaserver",
     "media.codec",
-    "media.swcodec",
     "media.extractor",
     "com.android.bluetooth",
     NULL,

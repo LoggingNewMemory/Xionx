@@ -29,7 +29,6 @@ audio.sys.noisy.broadcast.delay=200
 # Spatial audio (Android 13+)
 audio.spatial.headtracking.enabled=true
 persist.sys.audio.spatialization.for.headphones=true
-audio.spatializer.effect.util_clamp_min=300
 
 # USB external DAC latency
 ro.audio.usb.period_us=5333
@@ -44,10 +43,6 @@ vendor.audio.spkr_prot.enable=true
 vendor.audio.hdr.record.enable=true
 vendor.audio.tunnel.encode=false
 vendor.audio.feature.a2dp_offload.enable=true
-vendor.audio.feature.hifi_audio.enable=true
-vendor.audio.feature.usb_offload.enable=true
-vendor.audio.feature.usb_offload_burst_mode.enable=true
-vendor.audio.offload.pstimeout.secs=3
 
 # Qualcomm Fluence
 persist.vendor.audio.fluence.voicemode=true
