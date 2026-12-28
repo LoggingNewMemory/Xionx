@@ -113,7 +113,7 @@ Bluetooth properties to enable higher bitrates, codec offload, and disable absol
 ---
 
 ## 6. Android AIDL Audio HAL Architecture (Android 13+)
-The `OdoruPonpokorin.sh` service script applies real-time priority to audio processes. Android 13+ migrated from HIDL to AIDL HAL, introducing new process names.
+The `MainExec.sh` service script applies real-time priority to audio processes. Android 13+ migrated from HIDL to AIDL HAL, introducing new process names.
 
 *   **AIDL process names targeted:**
     *   `android.hardware.audio-service`

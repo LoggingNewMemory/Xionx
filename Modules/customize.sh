@@ -18,5 +18,5 @@ ui_print " "
 ui_print "          Installing Xionx         "
 ui_print " "
 
-unzip -o "$ZIPFILE" 'XionxKang/*' -d $MODPATH >&2
-set_perm_recursive $MODPATH/XionxKang 0 0 0774 0774
+unzip -o "$ZIPFILE" 'XionMain/*' -d $MODPATH >&2
+set_perm_recursive $MODPATH/XionMain 0 0 0774 0774
