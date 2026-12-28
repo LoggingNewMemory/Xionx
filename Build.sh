@@ -70,16 +70,16 @@ build_modules() {
         rm "customize.sh.tmp"
     fi
 
-    # --- 1. BUILD NORMAL ZIP ---
-    ZIP_NAME="${MODULE_ID}-${VERSION}-Normal.zip"
+    # --- 1. BUILD BASE ZIP ---
+    ZIP_NAME="${MODULE_ID}-${VERSION}.zip"
     ZIP_PATH="../$BUILD_DIR/$ZIP_NAME"
     zip -q -r "$ZIP_PATH" ./*
     echo "Created: $ZIP_NAME"
 
-    # --- 2. BUILD NORMAL-HI-RES ZIP ---
+    # --- 2. BUILD HI-RES ZIP ---
     if [ -f "module.prop" ]; then
         cp "module.prop" "module.prop.tmp"
-        sed "s/^name=.*$/name=${ORIGINAL_NAME} [Normal-Hi-Res]/" "module.prop.tmp" > "module.prop"
+        sed "s/^name=.*$/name=${ORIGINAL_NAME} [Hi-Res]/" "module.prop.tmp" > "module.prop"
         rm "module.prop.tmp"
     fi
     if [ -f "system.prop" ]; then
@@ -90,20 +90,20 @@ build_modules() {
     if [ -d "../Hi-Res_Files" ]; then
         cp -a "../Hi-Res_Files/"* . 2>/dev/null || true
     fi
-    ZIP_NAME_NHR="${MODULE_ID}-${VERSION}-Normal-Hi-Res.zip"
-    ZIP_PATH_NHR="../$BUILD_DIR/$ZIP_NAME_NHR"
-    zip -q -r "$ZIP_PATH_NHR" ./*
-    echo "Created: $ZIP_NAME_NHR"
+    ZIP_NAME_HR="${MODULE_ID}-${VERSION}-Hi-Res.zip"
+    ZIP_PATH_HR="../$BUILD_DIR/$ZIP_NAME_HR"
+    zip -q -r "$ZIP_PATH_HR" ./*
+    echo "Created: $ZIP_NAME_HR"
 
     # Restore system.prop for next builds
     if [ -f "../$BUILD_DIR/system.prop.original" ]; then
         mv "../$BUILD_DIR/system.prop.original" "system.prop"
     fi
 
-    # --- 2.5 BUILD NORMAL-MAX-HI-RES ZIP ---
+    # --- 3. BUILD MAX-HI-RES ZIP ---
     if [ -f "module.prop" ]; then
         cp "module.prop" "module.prop.tmp"
-        sed "s/^name=.*$/name=${ORIGINAL_NAME} [Normal-Max-Hi-Res]/" "module.prop.tmp" > "module.prop"
+        sed "s/^name=.*$/name=${ORIGINAL_NAME} [Max-Hi-Res]/" "module.prop.tmp" > "module.prop"
         rm "module.prop.tmp"
     fi
     if [ -f "system.prop" ]; then
@@ -111,10 +111,10 @@ build_modules() {
         echo "" >> "system.prop"
         cat "../Max-Hi-Res.prop" >> "system.prop"
     fi
-    ZIP_NAME_NMHR="${MODULE_ID}-${VERSION}-Normal-Max-Hi-Res.zip"
-    ZIP_PATH_NMHR="../$BUILD_DIR/$ZIP_NAME_NMHR"
-    zip -q -r "$ZIP_PATH_NMHR" ./*
-    echo "Created: $ZIP_NAME_NMHR"
+    ZIP_NAME_MHR="${MODULE_ID}-${VERSION}-Max-Hi-Res.zip"
+    ZIP_PATH_MHR="../$BUILD_DIR/$ZIP_NAME_MHR"
+    zip -q -r "$ZIP_PATH_MHR" ./*
+    echo "Created: $ZIP_NAME_MHR"
 
     # Restore system.prop for next builds
     if [ -f "../$BUILD_DIR/system.prop.original" ]; then
@@ -145,16 +145,16 @@ build_modules() {
     if [ "$FLASHTODEVICE" == "1" ]; then
         echo ""
         echo "Which version do you want to flash?"
-        echo "1) Normal ($ZIP_NAME)"
-        echo "2) Normal-Hi-Res ($ZIP_NAME_NHR)"
-        echo "3) Normal-Max-Hi-Res ($ZIP_NAME_NMHR)"
+        echo "1) Standard ($ZIP_NAME)"
+        echo "2) Hi-Res ($ZIP_NAME_HR)"
+        echo "3) Max-Hi-Res ($ZIP_NAME_MHR)"
         read -p "Select (1-3): " FLASH_SELECTION
         
         if [ -f "Modular/FlashToDevice.sh" ]; then
             if [ "$FLASH_SELECTION" == "3" ]; then
-                bash Modular/FlashToDevice.sh "$BUILD_DIR/$ZIP_NAME_NMHR" "$BUILD_DIR"
+                bash Modular/FlashToDevice.sh "$BUILD_DIR/$ZIP_NAME_MHR" "$BUILD_DIR"
             elif [ "$FLASH_SELECTION" == "2" ]; then
-                bash Modular/FlashToDevice.sh "$BUILD_DIR/$ZIP_NAME_NHR" "$BUILD_DIR"
+                bash Modular/FlashToDevice.sh "$BUILD_DIR/$ZIP_NAME_HR" "$BUILD_DIR"
             else
                 bash Modular/FlashToDevice.sh "$BUILD_DIR/$ZIP_NAME" "$BUILD_DIR"
             fi
@@ -168,16 +168,16 @@ build_modules() {
         if [[ "$DO_ADB_FLASH" == "y" || "$DO_ADB_FLASH" == "yes" ]]; then
             echo ""
             echo "Which version do you want to flash?"
-            echo "1) Normal ($ZIP_NAME)"
-            echo "2) Normal-Hi-Res ($ZIP_NAME_NHR)"
-            echo "3) Normal-Max-Hi-Res ($ZIP_NAME_NMHR)"
+            echo "1) Standard ($ZIP_NAME)"
+            echo "2) Hi-Res ($ZIP_NAME_HR)"
+            echo "3) Max-Hi-Res ($ZIP_NAME_MHR)"
             read -p "Select (1-3): " FLASH_SELECTION
             
             if [ -f "Modular/FlashToDevice.sh" ]; then
                 if [ "$FLASH_SELECTION" == "3" ]; then
-                    bash Modular/FlashToDevice.sh "$BUILD_DIR/$ZIP_NAME_NMHR" "$BUILD_DIR"
+                    bash Modular/FlashToDevice.sh "$BUILD_DIR/$ZIP_NAME_MHR" "$BUILD_DIR"
                 elif [ "$FLASH_SELECTION" == "2" ]; then
-                    bash Modular/FlashToDevice.sh "$BUILD_DIR/$ZIP_NAME_NHR" "$BUILD_DIR"
+                    bash Modular/FlashToDevice.sh "$BUILD_DIR/$ZIP_NAME_HR" "$BUILD_DIR"
                 else
                     bash Modular/FlashToDevice.sh "$BUILD_DIR/$ZIP_NAME" "$BUILD_DIR"
                 fi
@@ -188,8 +188,8 @@ build_modules() {
     if [ "$SENDTOTELEGRAM" == "1" ]; then
         if [ -f "Modular/SendToTelegram.sh" ]; then
             bash Modular/SendToTelegram.sh "$MODULE_ID" "$VERSION" "$BUILD_DIR/$ZIP_NAME"
-            bash Modular/SendToTelegram.sh "$MODULE_ID" "$VERSION" "$BUILD_DIR/$ZIP_NAME_NHR"
-            bash Modular/SendToTelegram.sh "$MODULE_ID" "$VERSION" "$BUILD_DIR/$ZIP_NAME_NMHR"
+            bash Modular/SendToTelegram.sh "$MODULE_ID" "$VERSION" "$BUILD_DIR/$ZIP_NAME_HR"
+            bash Modular/SendToTelegram.sh "$MODULE_ID" "$VERSION" "$BUILD_DIR/$ZIP_NAME_MHR"
         fi
     fi
 }
