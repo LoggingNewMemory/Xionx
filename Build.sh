@@ -5,7 +5,7 @@
 # Remove this for interactive mode
 # 1 = Enable | 0 = Disable
 #========================
-export MODULEVERSION="4.0"
+export MODULEVERSION="5.0"
 export FLASHTODEVICE="1"
 export SENDTOTELEGRAM="0"
 
