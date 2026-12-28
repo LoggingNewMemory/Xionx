@@ -11,7 +11,7 @@ ui_print "------------------------------------"
 ui_print "            MODULE INFO             "
 ui_print "------------------------------------"
 ui_print "Name : Xionx"
-ui_print "Version : 4.0"
+ui_print "Version : 5.0"
 ui_print " "
 
 ui_print "          Installing Xionx         "

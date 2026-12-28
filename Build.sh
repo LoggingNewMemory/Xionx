@@ -6,7 +6,7 @@
 # 1 = Enable | 0 = Disable
 #========================
 export MODULEVERSION="5.0"
-export FLASHTODEVICE="1"
+export FLASHTODEVICE="0"
 export SENDTOTELEGRAM="0"
 
 MODULES_DIR="Modules"
@@ -224,6 +224,8 @@ build_modules() {
                 bash Modular/FlashToDevice.sh "$BUILD_DIR/$ZIP_NAME" "$BUILD_DIR"
             fi
         fi
+    elif [ -n "$FLASHTODEVICE" ]; then
+        echo "Non-interactive mode: Skipping device flash."
     else
         # Interactive mode for flashing
         read -p "Flash directly to connected device via ADB? (y/N): " DO_ADB_FLASH
