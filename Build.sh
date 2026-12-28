@@ -132,18 +132,6 @@ build_modules() {
         echo "" >> "system.prop"
         cat "../Enhanced.prop" >> "system.prop"
     fi
-    if [ -f "XionMain/MainExec.sh" ]; then
-        cp "XionMain/MainExec.sh" "../$BUILD_DIR/MainExec.sh.original"
-        cat << 'INNER_EOF' >> "XionMain/MainExec.sh"
-
-# ENHANCED: Override media processing and aggressive debug disabling
-setprop debug.audio.hal 0
-setprop debug.audio.policy 0
-for pid in $(pidof audioserver); do
-    ionice -c 1 -n 0 -p $pid
-done
-INNER_EOF
-    fi
     if [ -d "../Enhanced_Files" ]; then
         cp -a "../Enhanced_Files/"* . 2>/dev/null || true
     fi
@@ -200,10 +188,6 @@ INNER_EOF
     # Restore system.prop back to normal and delete the backup file
     if [ -f "../$BUILD_DIR/system.prop.original" ]; then
         mv "../$BUILD_DIR/system.prop.original" "system.prop"
-    fi
-
-    if [ -f "../$BUILD_DIR/MainExec.sh.original" ]; then
-        mv "../$BUILD_DIR/MainExec.sh.original" "XionMain/MainExec.sh"
     fi
 
     # Clean up Hi-Res file modifications from Modules dir
